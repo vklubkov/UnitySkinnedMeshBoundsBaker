@@ -4,10 +4,12 @@
 
 A Unity tool to bake SkinnedMeshRenderer bounds relative to its Root Bone.
 
-- Easily fix miscalculated bounds
+You can:
+
+- Fix miscalculated bounds
 - Update the bounds after setting a new root bone
-- Bake bounds with extra padding
-- Edit multiple renderers in multiple windows that survive domain reload.
+- Add extra padding to the bounds
+
 
 ## Installation
 
@@ -18,10 +20,20 @@ A Unity tool to bake SkinnedMeshRenderer bounds relative to its Root Bone.
 5. Paste the URL and install the package.
 
 
+## Notes
+
+- You can use [Renderer Bounds Visualizer](https://github.com/vklubkov/UnityRendererBoundsVisualizer) to display the bounds of the Skinned Mesh Renderer.
+
+- Some character parts, e.g., body or clothing, can be heavily deformed by the animations. To handle this,  add Extra Padding to their Renderer bounds, until the bounds always fully contain the mesh.
+
+- A Skinned Mesh Renderer with the Cloth component doesn't require the bounds to be recalculated as they are processed by the Cloth component.
+
+
 ## AI use disclosure
 
 - The code in this package was generated with AI, then manually refactored.
 - AI autocompletion was enabled in the IDE.
+
 
 ## License
 

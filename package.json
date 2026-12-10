@@ -1,6 +1,6 @@
 {
   "name": "com.vklubkov.skinnedmeshboundsbaker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "unity": "6000.6",
   "displayName": "Skinned Mesh Bounds Baker",
   "description": "A Unity tool to bake SkinnedMeshRenderer bounds relative to its Root Bone",

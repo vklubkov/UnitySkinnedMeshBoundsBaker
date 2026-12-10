@@ -9,11 +9,11 @@ namespace SkinnedMeshBoundsBaker {
 	internal class SkinnedMeshBoundsBakerWindow : EditorWindow {
 		[SerializeField] SkinnedMeshRenderer _meshRenderer;
 		[SerializeField] Transform _rootBone;
-		[SerializeField] float _paddingFactor = 1f;
+		[SerializeField] Vector3 _paddingFactor = Vector3.one;
 
 		ObjectField _meshRendererField;
 		ObjectField _rootBoneField;
-		Slider _paddingFactorSlider;
+		Vector3Field _paddingFactorField;
 		Button _calculateButton;
 
 		[MenuItem("Tools/Skinned Mesh Bounds Baker")]
@@ -47,11 +47,11 @@ namespace SkinnedMeshBoundsBaker {
 			_rootBoneField.RegisterValueChangedCallback(OnRootBoneChanged);
 			root.Add(_rootBoneField);
 
-			_paddingFactorSlider = new Slider("Extra Padding Factor", start: 1.0f, end: 1.5f);
-			_paddingFactorSlider.value = _paddingFactor;
-			_paddingFactorSlider.showInputField = true;
-			_paddingFactorSlider.RegisterValueChangedCallback(OnPaddingFactorChanged);
-			root.Add(_paddingFactorSlider);
+			_paddingFactorField = new Vector3Field("Extra Padding Factor");
+			_paddingFactor = Vector3.Max(_paddingFactor, Vector3.zero);
+			_paddingFactorField.value = _paddingFactor;
+			_paddingFactorField.RegisterValueChangedCallback(OnPaddingFactorChanged);
+			root.Add(_paddingFactorField);
 
 			_calculateButton = new Button(RecalculateBounds);
 			_calculateButton.text = "Bake Bounds";
@@ -67,7 +67,11 @@ namespace SkinnedMeshBoundsBaker {
 		}
 
 		void OnRootBoneChanged(ChangeEvent<UnityObject> evt) => _rootBone = evt.newValue as Transform;
-		void OnPaddingFactorChanged(ChangeEvent<float> evt) => _paddingFactor = evt.newValue;
+		void OnPaddingFactorChanged(ChangeEvent<Vector3> evt) {
+			_paddingFactor = Vector3.Max(evt.newValue, Vector3.zero);
+			if (evt.newValue != _paddingFactor)
+				_paddingFactorField.SetValueWithoutNotify(_paddingFactor);
+		}
 
 		void RecalculateBounds() {
 			var skinnedMeshRenderer = _meshRendererField.value as SkinnedMeshRenderer;
@@ -113,7 +117,7 @@ namespace SkinnedMeshBoundsBaker {
 				}
 
 				var localCenter = (minPoints + maxPoints) * 0.5f;
-				var localSize = (maxPoints - minPoints) * _paddingFactorSlider.value;
+				var localSize = Vector3.Scale(maxPoints - minPoints, Vector3.Max(_paddingFactor, Vector3.zero));
 				skinnedMeshRenderer.localBounds = new Bounds(localCenter, localSize);
 				EditorUtility.SetDirty(skinnedMeshRenderer);
 
